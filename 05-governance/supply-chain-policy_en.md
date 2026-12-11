@@ -1,4 +1,4 @@
-[🇫🇷 Lire en Français](supply-chain-policy_fr.md) | 🇬🇧 English Version
+﻿[🇫🇷 Lire en Français](supply-chain-policy_fr.md) | 🇬🇧 English Version
 
 # Software Supply Chain Security Policy
 

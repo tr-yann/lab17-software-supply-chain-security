@@ -1,4 +1,4 @@
-[🇫🇷 Lire en Français](incident-playbook_fr.md) | 🇬🇧 English Version
+﻿[🇫🇷 Lire en Français](incident-playbook_fr.md) | 🇬🇧 English Version
 
 # Supply Chain Incident Response Playbook
 
@@ -12,7 +12,7 @@ The CISO receives an alert from the CERT. A critical zero-day vulnerability (CVS
 
 ## 3. Phase 2: Containment (Hours 2-6)
 1. **Network Blocking:** Deploy WAF rules to block exploit payloads attempting to reach the vulnerable applications.
-2. **Virtual Patching:** If the vendor has not released a patch, implement a compensating control (e.g., disabling the vulnerable feature via a configuration flag).
+2. **Virtual Patching:** If the vendor has not released a patch, put in place a compensating control (e.g., disabling the vulnerable feature via a configuration flag).
 
 ## 4. Phase 3: Remediation (Hours 6-24)
 1. **Update the Dependency:** The development team updates the library to the patched version (e.g., version 2.15) and rebuilds the Docker images.

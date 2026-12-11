@@ -1,4 +1,4 @@
-[🇬🇧 Read in English](slsa-sbom_en.md) | 🇫🇷 Version Française
+﻿[🇬🇧 Read in English](slsa-sbom_en.md) | 🇫🇷 Version Française
 
 # Architecture SLSA et SBOM
 

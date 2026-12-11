@@ -1,4 +1,4 @@
-[🇬🇧 Read in English](supply-chain-policy_en.md) | 🇫🇷 Version Française
+﻿[🇬🇧 Read in English](supply-chain-policy_en.md) | 🇫🇷 Version Française
 
 # Politique de Sécurité de la Chaîne d'Approvisionnement Logicielle
 
