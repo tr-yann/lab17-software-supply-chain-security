@@ -1,0 +1,15 @@
+[🇬🇧 Read in English](retrospective_en.md) | 🇫🇷 Version Française
+
+# Retour d'Expérience : Lab 17
+
+## Ce qui a bien fonctionné
+- **La Puissance du SBOM :** La génération du SBOM (Software Bill of Materials) change la donne. Elle transforme un environnement chaotique en une base de données interrogeable. Lorsqu'une nouvelle CVE tombe, nous n'avons pas à deviner qui est affecté. Nous interrogeons simplement le SBOM.
+- **Sécurité Shift Left :** L'intégration de Syft et Grype dans le pipeline CI/CD empêche le code vulnérable d'atteindre la production. C'est le vrai "Shift Left" en action.
+
+## Ce que je ferais différemment
+- **Remédiation Automatisée :** J'ajouterais une configuration Dependabot pour créer automatiquement des Pull Requests lorsqu'une bibliothèque est obsolète ou vulnérable.
+- **Ingestion des SBOM Fournisseurs :** Je construirais un pipeline pour ingérer et scanner automatiquement les SBOM fournis par les fournisseurs tiers (comme Salesforce ou Microsoft), pas seulement notre code interne.
+
+## Risques Résiduels
+- **Le Problème des Zero-Days :** Les SBOM ne vous protègent que contre les vulnérabilités *connues*. Si un zero-day est découvert dans une bibliothèque, le SBOM ne sera d'aucune aide tant que la CVE n'est pas publiée.
+- **Prolifération des SBOM :** Si l'entreprise construit 1 000 applications, stocker et interroger 1 000 SBOM nécessite une plateforme de données robuste. Nous aurions besoin d'un outil de gestion dédié aux SBOM.
