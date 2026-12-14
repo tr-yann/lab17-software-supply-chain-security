@@ -14,7 +14,7 @@ A company's software development team frequently uses open-source libraries. The
 ## Repository Structure
 - `01-context/`: The supply chain risk scenario.
 - `02-architecture/`: The SLSA framework and the SBOM architecture.
-- `03-put in placeation/`: Shell scripts to generate the SBOM and scan for vulnerabilities.
+- `03-implementation/`: Shell scripts to generate the SBOM and scan for vulnerabilities.
 - `04-operations/`: The incident response playbook for compromised dependencies.
 - `05-governance/`: The Supply Chain Security policy.
 
@@ -39,8 +39,9 @@ L'équipe de développement logiciel d'une entreprise utilise fréquemment des b
 ## Structure du Répertoire
 - `01-context/` : Le scénario de risque de la chaîne d'approvisionnement.
 - `02-architecture/` : Le framework SLSA et l'architecture SBOM.
-- `03-put in placeation/` : Scripts shell pour générer le SBOM et scanner les vulnérabilités.
+- `03-implementation/` : Scripts shell pour générer le SBOM et scanner les vulnérabilités.
 - `04-operations/` : Le playbook de réponse aux incidents pour les dépendances compromises.
 - `05-governance/` : La politique de sécurité de la chaîne d'approvisionnement.
 
 </details>
+
