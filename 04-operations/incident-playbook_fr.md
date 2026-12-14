@@ -1,4 +1,4 @@
-﻿[🇬🇧 Read in English](incident-playbook_en.md) | 🇫🇷 Version Française
+﻿[Read in English](incident-playbook_en.md) | Version Française
 
 # Playbook de Réponse aux Incidents de la Chaîne d'Approvisionnement
 
@@ -22,3 +22,4 @@ Le CISO reçoit une alerte du CERT. Une vulnérabilité critique zero-day (CVSS 
 ## 5. Phase 4 : Déclaration
 1. **Réglementaire :** Signaler l'incident à l'ANSSI (NIS2) si le système est une entité essentielle.
 2. **Post-Mortem :** Mettre à jour la Politique de la Chaîne d'Approvisionnement. Ajouter une règle pour bloquer automatiquement les déploiements si une version de bibliothèque a plus de 30 jours.
+

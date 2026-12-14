@@ -1,6 +1,6 @@
 ﻿# Lab 17: Software Supply Chain Security (SLSA & SBOM)
 
-🇬🇧 English Version (Scroll down for 🇫🇷 French Version)
+English Version (Scroll down for French Version)
 
 ## Business Problem
 A company's software development team frequently uses open-source libraries. The CISO is concerned about "Supply Chain Attacks" (like Log4j or SolarWinds), where a compromised third-party dependency introduces a backdoor into the company's software. The team needs a way to generate a Software Bill of Materials (SBOM) and scan it for vulnerabilities before the software is deployed.
@@ -21,7 +21,7 @@ A company's software development team frequently uses open-source libraries. The
 ---
 
 <details>
-<summary><b>🇫🇷 Cliquez ici pour lire la version française</b></summary>
+<summary><b>Cliquez ici pour lire la version française</b></summary>
 
 <br>
 
@@ -50,3 +50,4 @@ L'équipe de développement logiciel d'une entreprise utilise fréquemment des b
 
 **Additional artifacts:** SBOM lifecycle and supply chain controls under 03-implementation.
 **Artefacts additionnels :** cycle de vie SBOM et contrôles chaîne d'approvisionnement dans 03-implementation.
+

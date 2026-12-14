@@ -1,4 +1,4 @@
-﻿[🇫🇷 Lire en Français](incident-playbook_fr.md) | 🇬🇧 English Version
+﻿[Lire en Français](incident-playbook_fr.md) | English Version
 
 # Supply Chain Incident Response Playbook
 
@@ -22,3 +22,4 @@ The CISO receives an alert from the CERT. A critical zero-day vulnerability (CVS
 ## 5. Phase 4: Reporting
 1. **Regulatory:** Report the incident to the ANSSI (NIS2) if the system is an essential entity.
 2. **Post-Mortem:** Update the Supply Chain Policy. Add a rule to automatically block deployments if a library version is older than 30 days.
+

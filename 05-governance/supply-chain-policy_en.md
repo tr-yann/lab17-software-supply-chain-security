@@ -1,4 +1,4 @@
-﻿[🇫🇷 Lire en Français](supply-chain-policy_fr.md) | 🇬🇧 English Version
+﻿[Lire en Français](supply-chain-policy_fr.md) | English Version
 
 # Software Supply Chain Security Policy
 
@@ -17,3 +17,4 @@ This policy defines the security requirements for acquiring, building, and deplo
 
 ## 4. Vendor Requirements
 - All software vendors must provide a valid SBOM in CycloneDX or SPDX format before their software can be deployed in the company environment.
+

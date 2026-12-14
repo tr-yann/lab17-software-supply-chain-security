@@ -1,4 +1,4 @@
-﻿[🇬🇧 Read in English](supply-chain-policy_en.md) | 🇫🇷 Version Française
+﻿[Read in English](supply-chain-policy_en.md) | Version Française
 
 # Politique de Sécurité de la Chaîne d'Approvisionnement Logicielle
 
@@ -17,3 +17,4 @@ Cette politique définit les exigences de sécurité pour l'acquisition, la cons
 
 ## 4. Exigences pour les Fournisseurs
 - Tous les fournisseurs de logiciels doivent fournir un SBOM valide au format CycloneDX ou SPDX avant que leur logiciel puisse être déployé dans l'environnement de l'entreprise.
+

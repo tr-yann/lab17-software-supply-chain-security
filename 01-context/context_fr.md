@@ -1,4 +1,4 @@
-﻿[🇬🇧 Read in English](context_en.md) | 🇫🇷 Version Française
+﻿[Read in English](context_en.md) | Version Française
 
 # Contexte : Risque des Dépendances Tierces
 
@@ -20,3 +20,4 @@
 2. **Scan :** Automatiser le scan du SBOM pour détecter les vulnérabilités connues (CVE).
 3. **Intégrité :** Vérifier la signature numérique des bibliothèques téléchargées pour s'assurer qu'elles n'ont pas été altérées.
 4. **Réponse :** Un playbook pour identifier rapidement les applications affectées lorsqu'une nouvelle vulnérabilité est annoncée.
+

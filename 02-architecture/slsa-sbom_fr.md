@@ -1,4 +1,4 @@
-﻿[🇬🇧 Read in English](slsa-sbom_en.md) | 🇫🇷 Version Française
+﻿[Read in English](slsa-sbom_en.md) | Version Française
 
 # Architecture SLSA et SBOM
 
@@ -19,3 +19,4 @@ SLSA (Supply-chain Levels for Software Artifacts) est un framework de sécurité
 4. **Scan du SBOM :** Le pipeline exécute **Grype** pour comparer le SBOM à la base de données nationale des vulnérabilités (NVD).
 5. **Signature :** Le SBOM est signé avec **Cosign** pour prouver qu'il n'a pas été altéré.
 6. **Stockage :** Le SBOM signé est stocké dans le dépôt d'artefacts à côté de l'image de conteneur.
+

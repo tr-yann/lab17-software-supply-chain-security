@@ -1,4 +1,4 @@
-﻿[🇫🇷 Lire en Français](sbom-lifecycle-and-supply-chain-controls_fr.md) | 🇬🇧 English Version
+﻿[Lire en Français](sbom-lifecycle-and-supply-chain-controls_fr.md) | English Version
 
 # SBOM Lifecycle and Supply Chain Controls
 
@@ -39,3 +39,4 @@
 - Block vulnerable versions and deploy patched or mitigated builds.
 - Notify customers and regulators when required.
 - Update SBOM, VEX and vulnerability register.
+

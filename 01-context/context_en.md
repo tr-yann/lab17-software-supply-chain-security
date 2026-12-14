@@ -1,4 +1,4 @@
-﻿[🇫🇷 Lire en Français](context_fr.md) | 🇬🇧 English Version
+﻿[Lire en Français](context_fr.md) | English Version
 
 # Context: Third-Party Dependency Risk
 
@@ -20,3 +20,4 @@
 2. **Scanning:** Automate the scanning of the SBOM to detect known vulnerabilities (CVEs).
 3. **Integrity:** Verify the digital signature of the downloaded libraries to ensure they haven't been tampered with.
 4. **Response:** A playbook to quickly identify affected applications when a new vulnerability is announced.
+
