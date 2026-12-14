@@ -45,3 +45,8 @@ L'équipe de développement logiciel d'une entreprise utilise fréquemment des b
 
 </details>
 
+
+
+
+**Additional artifacts:** SBOM lifecycle and supply chain controls under 03-implementation.
+**Artefacts additionnels :** cycle de vie SBOM et contrôles chaîne d'approvisionnement dans 03-implementation.
