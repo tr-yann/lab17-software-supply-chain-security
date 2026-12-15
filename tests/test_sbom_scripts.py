@@ -105,3 +105,11 @@ def test_grype_gate_rejects_missing_sbom(tmp_path):
 
     assert result.returncode == 1
     assert "missing or empty" in result.stderr
+
+
+def test_sample_image_is_non_root_and_has_a_health_endpoint():
+    dockerfile = (IMPLEMENTATION / "Dockerfile").read_text(encoding="utf-8")
+    app = (IMPLEMENTATION / "app.py").read_text(encoding="utf-8")
+    assert "USER 10001:10001" in dockerfile
+    assert "HEALTHCHECK" in dockerfile
+    assert '"/health"' in app
