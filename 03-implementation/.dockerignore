@@ -1,0 +1,6 @@
+.git
+.env
+*.log
+sbom.json
+*.tmp.*
+__pycache__/
