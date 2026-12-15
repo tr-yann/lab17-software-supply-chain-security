@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Generated local SBOM and temporary output
+03-implementation/sbom.json
+03-implementation/*.tmp.*
