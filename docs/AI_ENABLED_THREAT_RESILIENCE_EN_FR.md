@@ -15,3 +15,11 @@ For each release retain source revision, dependency lock, SBOM, build identity, 
 
 ### Français
 Pour chaque livraison, conserver la révision source, le verrouillage des dépendances, SBOM, identité de build, isolation du constructeur, digest, vérification de signature/attestation, résultats d'analyse, approbations de dérogation et distribution. Exercer la compromission d'une dépendance et démontrer l'identification des versions touchées, l'arrêt de diffusion, la révocation des accès et une reconstruction fiable. Un SBOM est un inventaire, pas un certificat d'innocuité.
+
+## Practical learning | EN / FR
+
+### English
+Use [pwn.college](https://pwn.college/) optional program- and system-security exercises to strengthen understanding of software behaviour and exploitation fundamentals. Connect learning to secure build, dependency review and remediation practices; do not treat dojo completion as evidence that this repository's artefacts are secure.
+
+### Français
+Utiliser les exercices facultatifs de [pwn.college](https://pwn.college/) sur la sécurité des programmes et systèmes pour renforcer la compréhension du comportement logiciel et des fondamentaux de l'exploitation. Relier ces acquis aux builds sécurisés, à l'analyse des dépendances et à la remédiation ; la réussite d'un dojo ne prouve pas à elle seule la sécurité des artefacts du dépôt.
