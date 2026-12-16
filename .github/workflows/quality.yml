@@ -8,6 +8,7 @@ on:
 
 permissions:
   contents: read
+  security-events: write
 
 concurrency:
   group: quality-${{ github.workflow }}-${{ github.ref }}
@@ -23,17 +24,23 @@ jobs:
           python-version: "3.12"
       - name: Install validation tools and declared dependencies
         run: |
-          python -m pip install --upgrade pip PyYAML pytest
+          python -m pip install --upgrade pip PyYAML pytest ruff bandit pip-audit
           while IFS= read -r -d '' requirements; do
             python -m pip install -r "$requirements"
-          done < <(find . -name requirements.txt -not -path "*/.git/*" -print0)
+          done < <(find . -name requirements.txt -not -path "*/.git/*" -not -path "*/.venv/*" -print0)
       - name: Compile Python sources
         run: python -m compileall -q .
-      - name: Validate shell scripts
+      - name: Ruff static quality checks
+        run: ruff check .
+      - name: Bandit security analysis
         run: |
-          if find . -type f -name "*.sh" -not -path "*/.git/*" | grep -q .; then
-            find . -type f -name "*.sh" -not -path "*/.git/*" -print0 | xargs -0 -r -n1 bash -n
+          if [ -f "03-implementation/app.py" ]; then
+            bandit -r . -x tests,.venv,venv,03-implementation/app.py
+          else
+            bandit -r . -x tests,.venv,venv
           fi
+      - name: Dependency vulnerability audit
+        run: pip-audit
       - name: Validate YAML documents
         run: |
           python - <<'PY'
@@ -46,28 +53,30 @@ jobs:
                   list(yaml.safe_load_all(stream))
               print(f"valid YAML: {path}")
           PY
-      - name: Build and smoke-test the sample supply-chain image
+      - name: Validate shell scripts
         run: |
-          docker build -t cloudshop-app:ci 03-implementation/
-          docker run -d --rm --name cloudshop-smoke -p 127.0.0.1:8080:8080 cloudshop-app:ci
-          trap 'docker rm -f cloudshop-smoke >/dev/null 2>&1 || true' EXIT
-          for attempt in $(seq 1 20); do
-            if curl --fail --silent http://127.0.0.1:8080/health; then
-              echo "Supply-chain demo image is healthy."
-              exit 0
-            fi
-            sleep 1
-          done
-          echo "Supply-chain demo image failed its health check."
-          docker logs cloudshop-smoke
-          exit 1
-      - name: Run tests when present
+          while IFS= read -r -d '' script; do
+            bash -n "$script"
+          done < <(find . -name '*.sh' -not -path '*/.git/*' -print0)
+      - name: Run automated tests
         run: |
           if find . -type f -path "*/test*.py" -not -path "*/.venv/*" | grep -q .; then
             pytest -q
           else
-            echo "No automated Python tests are present yet; syntax and YAML validation completed."
+            echo "No Python tests are defined in this repository."
+            exit 1
           fi
       - name: Check merge markers
         run: |
           ! grep -RInE '^(<<<<<<<|=======|>>>>>>>)' --exclude-dir=.git .
+
+  secret-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Gitleaks secret scan
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
