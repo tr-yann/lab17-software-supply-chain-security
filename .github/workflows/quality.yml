@@ -58,6 +58,21 @@ jobs:
           while IFS= read -r -d '' script; do
             bash -n "$script"
           done < <(find . -name '*.sh' -not -path '*/.git/*' -print0)
+      - name: Build and smoke-test the sample supply-chain image
+        run: |
+          docker build -t cloudshop-app:ci 03-implementation/
+          docker run -d --rm --name cloudshop-smoke -p 127.0.0.1:8080:8080 cloudshop-app:ci
+          trap 'docker rm -f cloudshop-smoke >/dev/null 2>&1 || true' EXIT
+          for attempt in $(seq 1 20); do
+            if curl --fail --silent http://127.0.0.1:8080/health; then
+              echo "Supply-chain demo image is healthy."
+              exit 0
+            fi
+            sleep 1
+          done
+          echo "Supply-chain demo image failed its health check."
+          docker logs cloudshop-smoke
+          exit 1
       - name: Run automated tests
         run: |
           if find . -type f -path "*/test*.py" -not -path "*/.venv/*" | grep -q .; then
