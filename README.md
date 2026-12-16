@@ -11,6 +11,22 @@ A company's software development team frequently uses open-source libraries. The
 - **SLSA Framework:** Explaining the Supply Chain Levels for Software Artifacts (SLSA 1.0) and how to achieve higher levels of trust.
 - **Incident Response:** A playbook for responding to a "Zero-Day" in a third-party library (e.g., a new Log4j vulnerability).
 
+## Reproduce the SBOM workflow
+
+From the implementation directory:
+
+```bash
+cd 03-implementation
+docker build -t cloudshop-app:latest .
+docker run -d --rm --name cloudshop-demo -p 127.0.0.1:8080:8080 cloudshop-app:latest
+curl --fail http://127.0.0.1:8080/health
+bash generate_sbom.sh
+bash scan_vulnerabilities.sh
+docker stop cloudshop-demo
+```
+
+Install Anchore Syft and Grype before running the scripts. The Grype command is a blocking gate at the configured severity (high by default); a non-zero result must be investigated and remediated, not suppressed. The demo image runs as UID 10001 and exposes its service only through a loopback port in the example command. The sample Dockerfile uses a readable Python base tag; production pipelines should pin approved base images by digest and record provenance.
+
 ## Repository Structure
 - `01-context/`: The supply chain risk scenario.
 - `02-architecture/`: The SLSA framework and the SBOM architecture.
@@ -36,6 +52,22 @@ L'équipe de développement logiciel d'une entreprise utilise fréquemment des b
 - **Framework SLSA :** Explication des Supply Chain Levels for Software Artifacts (SLSA 1.0) et comment atteindre des niveaux de confiance plus élevés.
 - **Réponse aux Incidents :** Un playbook pour répondre à un "Zero-Day" dans une bibliothèque tierce (ex: une nouvelle vulnérabilité Log4j).
 
+## Reproduire le workflow SBOM
+
+Depuis le répertoire d'implémentation :
+
+```bash
+cd 03-implementation
+docker build -t cloudshop-app:latest .
+docker run -d --rm --name cloudshop-demo -p 127.0.0.1:8080:8080 cloudshop-app:latest
+curl --fail http://127.0.0.1:8080/health
+bash generate_sbom.sh
+bash scan_vulnerabilities.sh
+docker stop cloudshop-demo
+```
+
+Installer Anchore Syft et Grype avant l'exécution des scripts. Grype constitue un contrôle bloquant au niveau de sévérité configuré (élevé par défaut) ; tout résultat non nul doit être analysé et corrigé, et non masqué. L'image de démonstration s'exécute avec l'UID 10001 et le port n'est publié que sur l'interface locale dans l'exemple. Le Dockerfile utilise un tag Python lisible ; les pipelines de production doivent épingler les images de base par digest approuvé et conserver les preuves de provenance.
+
 ## Structure du Répertoire
 - `01-context/` : Le scénario de risque de la chaîne d'approvisionnement.
 - `02-architecture/` : Le framework SLSA et l'architecture SBOM.
@@ -51,3 +83,6 @@ L'équipe de développement logiciel d'une entreprise utilise fréquemment des b
 **Additional artifacts:** SBOM lifecycle and supply chain controls under 03-implementation.
 **Artefacts additionnels :** cycle de vie SBOM et contrôles chaîne d'approvisionnement dans 03-implementation.
 
+## AI-enabled threat and resilience assurance / Assurance des menaces et de la résilience
+
+- [AI-enabled threat and resilience assurance (EN/FR)](docs/AI_ENABLED_THREAT_RESILIENCE_EN_FR.md)
