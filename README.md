@@ -83,3 +83,6 @@ Installer Anchore Syft et Grype avant l'exécution des scripts. Grype constitue 
 **Additional artifacts:** SBOM lifecycle and supply chain controls under 03-implementation.
 **Artefacts additionnels :** cycle de vie SBOM et contrôles chaîne d'approvisionnement dans 03-implementation.
 
+## AI-enabled threat and resilience assurance / Assurance des menaces et de la résilience
+
+- [AI-enabled threat and resilience assurance (EN/FR)](docs/AI_ENABLED_THREAT_RESILIENCE_EN_FR.md)
