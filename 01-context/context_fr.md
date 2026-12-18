@@ -1,23 +1,24 @@
-﻿[Read in English](context_en.md) | Version Française
+[Read in English](context_en.md) | Version Française
 
-# Contexte : Risque des Dépendances Tierces
+# Contexte : Risque lié aux dépendances logicielles tierces
 
-## Le Scénario
-"CloudShop" est une plateforme de commerce électronique. Son équipe de développement utilise des centaines de bibliothèques open-source (Java, Python, Node.js) pour construire son application. Le CISO a récemment lu un article sur une vulnérabilité critique dans une bibliothèque de journalisation populaire (similaire à Log4Shell) et a réalisé qu'il n'avait aucune visibilité sur le code tiers exécuté dans son environnement de production.
+## Scénario
+« CloudShop » est une plateforme fictive de commerce électronique construite à partir de composants open source et commerciaux en Java, Python et Node.js. L'équipe sécurité doit identifier les composants présents dans les applications publiées et évaluer leur provenance, leurs vulnérabilités et leur intégrité.
 
-## Le Défi
-1. **Aucune Visibilité (La "Boîte Noire") :** Le CISO ne peut pas répondre à la question : *"Utilisons-nous la bibliothèque X ? Si oui, dans quelles applications ?"*
-2. **Aucune Vérification d'Intégrité :** L'équipe télécharge des bibliothèques directement depuis Internet sans vérifier leurs hashes ou signatures. Un attaquant pourrait avoir altéré la bibliothèque.
-3. **Pression Réglementaire :** Le Décret Exécutif Américain 14028 et la Cyber Resilience Act de l'UE exigent désormais que les fournisseurs de logiciels fournissent un Software Bill of Materials (SBOM) à leurs clients.
+## Défi
+1. **Visibilité des composants :** l'organisation ne peut pas identifier de manière fiable les versions des dépendances présentes dans chaque application et chaque version publiée.
+2. **Intégrité et provenance :** les dépendances proviennent de registres de paquets et de systèmes de build ; l'organisation doit vérifier les sources, l'intégrité, la provenance de construction et l'identité des éditeurs.
+3. **Contexte réglementaire :** le décret exécutif américain 14028 a introduit des exigences relatives aux SBOM dans le contexte des achats fédéraux américains et de la chaîne d'approvisionnement logicielle. Le règlement européen sur la cyberrésilience introduit des obligations de cybersécurité et de traitement des vulnérabilités pour les produits comportant des éléments numériques, y compris des exigences relatives aux SBOM pour les fabricants. Aucun de ces textes ne doit être présenté comme une règle générale imposant à chaque éditeur de fournir un SBOM complet à chaque client dans toutes les circonstances.
 
-## Contraintes Réglementaires et de Conformité
-- **SLSA 1.0 :** Le framework pour garantir l'intégrité des artefacts logiciels.
-- **NIST SSDF (Secure Software Development Framework) :** Norme américaine pour le développement sécurisé de logiciels.
-- **ISO 27001 A.8.30 :** Développement externalisé et sécurité de la chaîne d'approvisionnement.
+## Références réglementaires et techniques
+- **SLSA :** cadre visant à renforcer l'intégrité des builds et leur provenance ; utiliser la version et le niveau adaptés au niveau d'assurance recherché.
+- **NIST SSDF (SP 800-218) :** pratiques de développement logiciel sécurisé.
+- **ISO/IEC 27001:2022 :** contrôles pertinents, notamment A.5.21 (gestion de la sécurité de l'information dans la chaîne d'approvisionnement TIC), A.8.25 à A.8.29 (développement et tests sécurisés) et A.8.30 (développement externalisé).
 
-## Critères de Succès
-1. **Visibilité :** Générer une liste complète de chaque bibliothèque tierce utilisée dans l'application (le SBOM).
-2. **Scan :** Automatiser le scan du SBOM pour détecter les vulnérabilités connues (CVE).
-3. **Intégrité :** Vérifier la signature numérique des bibliothèques téléchargées pour s'assurer qu'elles n'ont pas été altérées.
-4. **Réponse :** Un playbook pour identifier rapidement les applications affectées lorsqu'une nouvelle vulnérabilité est annoncée.
+## Critères de réussite
+1. **Visibilité :** générer un SBOM lisible par machine pour chaque build ou version définie, en précisant son périmètre et ses limites d'exhaustivité.
+2. **Analyse :** analyser le SBOM pour détecter les vulnérabilités connues et prioriser les résultats selon l'exploitabilité, l'exposition et le contexte métier.
+3. **Intégrité :** vérifier les sommes de contrôle ou signatures des paquets lorsque cela est pris en charge, et valider la provenance du build ainsi que les identités de signature.
+4. **Réponse :** identifier les applications et versions affectées lorsqu'une nouvelle vulnérabilité est publiée, puis désigner des responsables et des échéances de remédiation.
 
+Il s'agit d'un lab d'assurance de la chaîne d'approvisionnement, et non de l'affirmation que la publication d'un SBOM est universellement obligatoire pour chaque fournisseur ou relation client.
