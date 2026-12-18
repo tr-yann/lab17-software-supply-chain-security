@@ -1,5 +1,9 @@
 ﻿# Lab 17: Software Supply Chain Security (SLSA & SBOM)
 
+[English](#english-version) | [Français](#french-version)
+
+<a id="english-version"></a>
+
 English Version (Scroll down for French Version)
 
 ## Business Problem
@@ -41,6 +45,7 @@ Install Anchore Syft and Grype before running the scripts. The Grype command is 
 
 <br>
 
+<a id="french-version"></a>
 # Lab 17 : Sécurité de la Chaîne d'Approvisionnement Logicielle (SLSA & SBOM)
 
 ## Le Problème Métier
