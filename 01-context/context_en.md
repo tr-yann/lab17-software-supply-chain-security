@@ -1,23 +1,24 @@
-﻿[Lire en Français](context_fr.md) | English Version
+[Lire en Français](context_fr.md) | English Version
 
-# Context: Third-Party Dependency Risk
+# Context: Third-Party Software Dependency Risk
 
-## The Scenario
-"CloudShop" is an e-commerce platform. Their development team uses hundreds of open-source libraries (Java, Python, Node.js) to build their application. The CISO recently read about a critical vulnerability in a popular logging library (similar to Log4Shell) and realized they have no visibility into what third-party code is running in their production environment.
+## Scenario
+"CloudShop" is a fictional e-commerce platform built with open-source and commercial components across Java, Python and Node.js. The security team needs to identify which components are present in released applications and assess their provenance, vulnerabilities and integrity.
 
 ## The Challenge
-1. **No Visibility (The "Black Box"):** The CISO cannot answer the question: *"Do we use library X? If so, in which applications?"*
-2. **No Integrity Check:** The team downloads libraries directly from the internet without verifying their hashes or signatures. An attacker could have tampered with the library.
-3. **Regulatory Pressure:** The US Executive Order 14028 and the EU Cyber Resilience Act now mandate that software vendors provide a Software Bill of Materials (SBOM) to their customers.
+1. **Component visibility:** The organisation cannot reliably identify which dependency versions are present in each application and release.
+2. **Integrity and provenance:** Dependencies are obtained from package registries and build systems; the organisation needs controls to verify source, integrity, build provenance and publisher identity.
+3. **Regulatory context:** US Executive Order 14028 introduced SBOM-related requirements in the US federal procurement and software-supply-chain context. The EU Cyber Resilience Act introduces cybersecurity and vulnerability-handling obligations for products with digital elements, including SBOM-related requirements for manufacturers. Neither instrument should be described as a blanket rule requiring every software vendor to provide a complete SBOM to every customer in all circumstances.
 
-## Regulatory and Compliance Constraints
-- **SLSA 1.0:** The framework for ensuring the integrity of software artifacts.
-- **NIST SSDF (Secure Software Development Framework):** US standard for secure software development.
-- **ISO 27001 A.8.30:** Outsourced development and supply chain security.
+## Regulatory and Technical References
+- **SLSA:** A framework for improving build integrity and provenance; use the relevant version and level for the required assurance.
+- **NIST SSDF (SP 800-218):** Secure software development practices.
+- **ISO/IEC 27001:2022:** Relevant controls include A.5.21 (managing information security in the ICT supply chain), A.8.25–A.8.29 (secure development and testing), and A.8.30 (outsourced development).
 
 ## Success Criteria
-1. **Visibility:** Generate a complete list of every third-party library used in the application (the SBOM).
-2. **Scanning:** Automate the scanning of the SBOM to detect known vulnerabilities (CVEs).
-3. **Integrity:** Verify the digital signature of the downloaded libraries to ensure they haven't been tampered with.
-4. **Response:** A playbook to quickly identify affected applications when a new vulnerability is announced.
+1. **Visibility:** Generate a machine-readable SBOM for each defined build or release and record its scope and completeness limitations.
+2. **Scanning:** Scan the SBOM for known vulnerabilities and triage results using exploitability, exposure and business context.
+3. **Integrity:** Verify package checksums or signatures where supported, and validate build provenance and signing identities.
+4. **Response:** Identify affected applications and releases when a new vulnerability is disclosed, then assign remediation owners and deadlines.
 
+This is a supply-chain assurance lab, not a claim that SBOM publication is universally mandatory for every vendor or customer relationship.
