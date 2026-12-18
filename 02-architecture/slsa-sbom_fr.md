@@ -23,3 +23,7 @@ Les niveaux SLSA ne constituent pas un score générique de maturité et ne peuv
 
 ## 4. Vérification
 Vérifier l'empreinte de l'image, l'identité du signataire, la provenance, l'empreinte de l'objet SBOM et les résultats d'analyse avant publication. Définir comment les exceptions sont approuvées, limitées dans le temps et réexaminées lors de la divulgation de nouvelles vulnérabilités.
+
+## Limites de l'implémentation actuelle du lab
+
+L'implémentation reproductible de ce dépôt construit une image locale de démonstration, génère un SBOM avec Syft et l'analyse avec Grype au moyen des scripts shell documentés. L'architecture ci-dessus décrit un workflow cible plus large. Ce dépôt ne génère ni ne vérifie actuellement de provenance SLSA, ne signe pas les images ou attestations avec Cosign, ne publie pas d'artefacts dans un registre et n'impose pas ces contrôles dans un pipeline CI/CD de livraison hébergé. Ne revendiquer aucun niveau SLSA atteint ni assurance de livraison en production sans implémentation et preuves distinctes.
