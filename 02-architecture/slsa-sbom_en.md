@@ -23,3 +23,7 @@ SLSA levels are not a generic maturity score and should not be inferred from ima
 
 ## 4. Verification
 Verify the image digest, signature identity, provenance, SBOM subject digest and scan results before release. Define how exceptions are approved, time-limited and revisited when new vulnerabilities are disclosed.
+
+## Current lab implementation boundary
+
+The reproducible implementation in this repository builds a local demonstration image, generates an SBOM with Syft and scans it with Grype using the documented shell scripts. The architecture above describes a broader target workflow. This repository does not currently generate or verify SLSA provenance, sign images or attestations with Cosign, publish artefacts to a registry, or enforce these controls in a hosted CI/CD release pipeline. Do not claim an achieved SLSA level or production release assurance without separate implementation and evidence.
