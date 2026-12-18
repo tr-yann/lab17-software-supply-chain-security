@@ -14,3 +14,6 @@
 - **Le Problème des Zero-Days :** Les SBOM ne vous protègent que contre les vulnérabilités *connues*. Si un zero-day est découvert dans une bibliothèque, le SBOM ne sera d'aucune aide tant que la CVE n'est pas publiée.
 - **Prolifération des SBOM :** Si l'entreprise construit 1 000 applications, stocker et interroger 1 000 SBOM nécessite une plateforme de données solide. Nous aurions besoin d'un outil de gestion dédié aux SBOM.
 
+## Note sur les preuves et l'interprétation
+
+Un SBOM améliore la visibilité des composants, mais n'empêche pas à lui seul du code vulnérable d'atteindre la production, n'identifie pas toutes les vulnérabilités et n'établit pas l'intégrité du logiciel. Les affirmations relatives au blocage des livraisons, à la provenance, à la signature et à la vérification doivent être limitées aux étapes CI et artefacts effectivement testés.
