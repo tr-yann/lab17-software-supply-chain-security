@@ -14,3 +14,6 @@
 - **The Zero-Day Problem:** SBOMs only protect you against *known* vulnerabilities. If a zero-day is discovered in a library, the SBOM won't help until the CVE is published.
 - **SBOM Sprawl:** If the company builds 1,000 applications, storing and querying 1,000 SBOMs requires a solid data platform. We would need a dedicated SBOM management tool.
 
+## Evidence and interpretation note
+
+An SBOM improves component visibility but does not prevent vulnerable code from reaching production, identify every vulnerability or establish software integrity by itself. Claims about release blocking, provenance, signing and verification must be limited to the exact CI steps and artefacts tested.
