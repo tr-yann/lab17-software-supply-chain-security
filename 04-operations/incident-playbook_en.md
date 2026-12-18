@@ -1,25 +1,32 @@
 ﻿[Lire en Français](incident-playbook_fr.md) | English Version
 
-# Supply Chain Incident Response Playbook
+# Software Supply Chain Incident Response Playbook
 
-## 1. The Scenario
-The CISO receives an alert from the CERT. A critical zero-day vulnerability (CVSS 10.0) has been discovered in a widely used open-source logging library (similar to Log4Shell). Exploit code is already circulating on the internet.
+## 1. Scenario
+A CERT or trusted supplier reports a critical vulnerability in a widely used open-source dependency, and exploitation may be occurring. The scenario below is fictional. Product names, versions, affected applications and timelines must be replaced with verified incident facts.
 
-## 2. Phase 1: Discovery (First 2 Hours)
-1. **Check the SBOM:** The security team queries the SBOM repository. 
-2. **Identify the Impact:** Which applications in the production environment use the vulnerable version of this library?
-3. **The Answer:** The SBOM reveals that Application A (Customer Portal) and Application C (Internal Billing) use version 2.14 of the library.
+## 2. Phase 1: Discovery and scoping
+1. **Validate the advisory:** Confirm the affected package, version range, vulnerable functionality, fixed versions and exploit status using vendor advisories and authoritative vulnerability records.
+2. **Query the SBOM inventory:** Identify products and builds containing the affected component, including transitive dependencies and container base images where covered.
+3. **Confirm exposure:** Determine whether the vulnerable code is present, reachable, enabled and exposed in each affected service. Distinguish inventory matches from confirmed exploitability or compromise.
+4. **Preserve evidence:** Retain the advisory, SBOM version, build digest, package metadata, scan database version and timestamps.
 
-## 3. Phase 2: Containment (Hours 2-6)
-1. **Network Blocking:** Deploy WAF rules to block exploit payloads attempting to reach the vulnerable applications.
-2. **Virtual Patching:** If the vendor has not released a patch, put in place a compensating control (e.g., disabling the vulnerable feature via a configuration flag).
+## 3. Phase 2: Containment
+1. Apply proportionate controls such as WAF rules, feature disablement, network restrictions or temporary service isolation where technically appropriate.
+2. Validate that compensating controls do not create unacceptable availability, safety or data-integrity risks.
+3. Increase monitoring for relevant indicators and preserve logs. Do not assume that a WAF rule fully mitigates the vulnerability.
+4. Notify service owners, incident command, Legal/Compliance and relevant suppliers according to the incident process.
 
-## 4. Phase 3: Remediation (Hours 6-24)
-1. **Update the Dependency:** The development team updates the library to the patched version (e.g., version 2.15) and rebuilds the Docker images.
-2. **Automated Scanning:** The CI/CD pipeline runs the SBOM generation and Grype scan. The pipeline must pass before deployment.
-3. **Deploy:** Deploy the new container images to production. Monitor logs for any anomalous behavior.
+## 4. Phase 3: Remediation and verification
+1. Upgrade to a vendor-supported fixed version or apply the vendor's recommended mitigation. Do not select a version solely because it is newer.
+2. Rebuild affected artefacts from trusted source and build environments. Generate a new SBOM and provenance record.
+3. Run tests, dependency scans and image scans against the new immutable artefact digest.
+4. Verify deployment, monitor for recurrence and retain the change approval, scan results and deployment evidence.
+5. Where immediate remediation is not possible, document the risk owner, compensating controls, expiry date and review cadence.
 
-## 5. Phase 4: Reporting
-1. **Regulatory:** Report the incident to the ANSSI (NIS2) if the system is an essential entity.
-2. **Post-Mortem:** Update the Supply Chain Policy. Add a rule to automatically block deployments if a library version is older than 30 days.
+## 5. Reporting and lessons learned
+1. Assess NIS2, DORA, GDPR and contractual notification requirements separately for each affected entity and service. For NIS2, identify the competent CSIRT or authority designated under national implementation; do not assume ANSSI is the recipient in every case. Apply the relevant legal trigger and deadline only after confirming applicability and incident classification.
+2. Update the dependency inventory, supplier risk record, incident playbook and control improvements.
+3. Do not block a release solely because a dependency is older than an arbitrary number of days. Enforce approved version-support, vulnerability, provenance and risk criteria, with documented exceptions.
 
+*This playbook is an exercise template, not a record of an actual incident or regulatory notification.*
