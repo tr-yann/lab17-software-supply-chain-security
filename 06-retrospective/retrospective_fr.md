@@ -4,7 +4,7 @@
 
 ## Ce qui a bien fonctionné
 - **La Puissance du SBOM :** La génération du SBOM (Software Bill of Materials) change la donne. Elle transforme un environnement chaotique en une base de données interrogeable. Lorsqu'une nouvelle CVE tombe, nous n'avons pas à deviner qui est affecté. Nous interrogeons sput in place le SBOM.
-- **Sécurité Shift Left :** L'intégration de Syft et Grype dans le pipeline CI/CD empêche le code vulnérable d'atteindre la production. C'est le vrai "Shift Left" en action.
+- **Sécurité Shift Left :** L'intégration de Syft et Grype peut améliorer la visibilité sur les composants et identifier des vulnérabilités connues dans les artefacts analysés. Elle n'empêche pas tout code vulnérable d'atteindre la production ; les affirmations relatives au blocage des livraisons, à la provenance et à l'intégrité doivent correspondre aux contrôles et artefacts effectivement testés.
 
 ## Ce que je ferais différemment
 - **Remédiation Automatisée :** J'ajouterais une configuration Dependabot pour créer automatiquement des Pull Requests lorsqu'une bibliothèque est obsolète ou vulnérable.
