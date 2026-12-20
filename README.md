@@ -91,3 +91,8 @@ Installer Anchore Syft et Grype avant l'exécution des scripts. Grype constitue 
 ## Advanced threat and resilience assurance / Assurance des menaces et de la résilience
 
 - [Advanced threat and resilience assurance (EN/FR)](docs/ADVANCED_THREAT_AND_RESILIENCE_ASSURANCE_EN_FR.md)
+
+
+## Governance and assurance work product / Livrable de gouvernance et d'assurance
+
+- [software supply chain assurance governance (EN/FR)](05-governance/software-supply-chain-assurance-governance_en_fr.md)
