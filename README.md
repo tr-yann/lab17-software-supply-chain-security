@@ -102,3 +102,10 @@ Installer Anchore Syft et Grype avant l'exécution des scripts. Grype constitue 
 ## Governance and assurance work product / Livrable de gouvernance et d'assurance
 
 - [software supply chain assurance governance (EN/FR)](05-governance/software-supply-chain-assurance-governance_en_fr.md)
+
+
+## Scenario status / Statut du scénario
+
+The company, application image, dependency set and vulnerability results are illustrative training material. SBOM and scan outputs are limited to the exact artefacts and tool/database versions used in the exercise; they are not a complete assurance statement for a real software product.
+
+L’entreprise, l’image applicative, les dépendances et les résultats de vulnérabilité sont des supports pédagogiques illustratifs. Les SBOM et résultats de scan sont limités aux artefacts précis ainsi qu’aux versions des outils et bases de données utilisées dans l’exercice ; ils ne constituent pas une déclaration d’assurance complète pour un produit logiciel réel.
