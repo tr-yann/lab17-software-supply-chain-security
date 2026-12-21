@@ -20,7 +20,11 @@ Identify affected versions and products; validate reachability and exploitabilit
 ## Exception controls
 Exceptions require a named product owner, rationale, affected releases, compensating controls, expiry, monitoring plan, approval and customer/regulatory impact assessment where applicable. A scanner suppression is not risk acceptance.
 
-## Metrics
+## Post-quantum and cryptographic supplier readiness
+
+For cryptographic libraries, signing services, certificate authorities, HSMs, firmware and managed services, request a dated migration roadmap and technical evidence rather than a yes/no readiness statement. Record supported post-quantum standards and hybrid modes, protocol and product versions, certificate/signature dependencies, firmware and hardware limitations, crypto-agility, upgrade and rollback paths, validation status, end-of-support dates and subcontractor dependencies. Require suppliers to disclose systems that cannot be upgraded and their mitigation or replacement plan. Reassess this evidence continuously as products and standards change.
+
+## Indicateurs
 Critical components with maintained ownership; release coverage by SBOM; unresolved exploitable vulnerabilities; remediation age; exceptions nearing expiry; build provenance coverage; supplier response time.
 
 ## Assurance questions

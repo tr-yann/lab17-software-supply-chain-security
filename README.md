@@ -31,6 +31,10 @@ docker stop cloudshop-demo
 
 Install Anchore Syft and Grype before running the scripts. The Grype command is a blocking gate at the configured severity (high by default); a non-zero result must be investigated and remediated, not suppressed. The demo image runs as UID 10001 and exposes its service only through a loopback port in the example command. The sample Dockerfile uses a readable Python base tag; production pipelines should pin approved base images by digest and record provenance.
 
+## Post-quantum supplier assurance
+
+The supplier-assurance work also covers cryptographic dependencies: PQC roadmaps, hybrid protocol support, certificate and signing services, HSM/firmware constraints, crypto-agility, upgrade evidence and non-upgradable components. Supplier statements should be corroborated by product-specific technical evidence.
+
 ## Repository Structure
 - `01-context/`: The supply chain risk scenario.
 - `02-architecture/`: The SLSA framework and the SBOM architecture.
