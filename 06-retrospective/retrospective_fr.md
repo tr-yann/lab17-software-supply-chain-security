@@ -3,7 +3,7 @@
 # Retour d'Expérience : Lab 17
 
 ## Ce qui a bien fonctionné
-- **La Puissance du SBOM :** La génération du SBOM (Software Bill of Materials) change la donne. Elle transforme un environnement chaotique en une base de données interrogeable. Lorsqu'une nouvelle CVE tombe, nous n'avons pas à deviner qui est affecté. Nous interrogeons sput in place le SBOM.
+- **La Puissance du SBOM :** La génération du SBOM (Software Bill of Materials) change la donne. Elle transforme un environnement chaotique en une base de données interrogeable. Lorsqu’un nouvel avis de vulnérabilité est publié, un SBOM à jour peut aider à identifier les composants et versions potentiellement concernés. Les résultats doivent toutefois être validés au regard de l’usage du produit, de l’accessibilité des dépendances, de l’exploitabilité et de l’état de remédiation.
 - **Sécurité Shift Left :** L'intégration de Syft et Grype peut améliorer la visibilité sur les composants et identifier des vulnérabilités connues dans les artefacts analysés. Elle n'empêche pas tout code vulnérable d'atteindre la production ; les affirmations relatives au blocage des livraisons, à la provenance et à l'intégrité doivent correspondre aux contrôles et artefacts effectivement testés.
 
 ## Ce que je ferais différemment

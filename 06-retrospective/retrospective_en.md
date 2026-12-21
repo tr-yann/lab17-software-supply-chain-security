@@ -3,7 +3,7 @@
 # Retrospective: Lab 17
 
 ## What Worked Well
-- **The Power of the SBOM:** Generating the SBOM (Software Bill of Materials) is a game-changer. It transforms a chaotic environment into a queryable database. When a new CVE drops, we don't have to guess who is affected. We just query the SBOM.
+- **The Power of the SBOM:** Generating the SBOM (Software Bill of Materials) is a game-changer. It transforms a chaotic environment into a queryable database. When a new vulnerability advisory is published, an up-to-date SBOM can help identify potentially affected components and versions. Results still require validation against product usage, dependency reachability, exploitability and remediation status.
 - **Shift-left security:** Integrating Syft and Grype can improve component visibility and identify known vulnerabilities in scanned artefacts. It does not prevent all vulnerable code from reaching production; release blocking, provenance and integrity claims must match the exact controls and artefacts tested.
 
 ## What I Would Do Differently
