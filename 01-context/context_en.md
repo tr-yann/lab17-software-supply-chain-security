@@ -13,7 +13,7 @@
 ## Regulatory and Technical References
 - **SLSA:** A framework for improving build integrity and provenance; use the relevant version and level for the required assurance.
 - **NIST SSDF (SP 800-218):** Secure software development practices.
-- **ISO/IEC 27001:2022:** Relevant controls include A.5.21 (managing information security in the ICT supply chain), A.8.25–A.8.29 (secure development and testing), and A.8.30 (outsourced development).
+- **ISO/IEC 27001:2022:** Relevant controls include A.5.21 (managing information security in the ICT supply chain), A.8.25-A.8.29 (secure development and testing), and A.8.30 (outsourced development).
 
 ## Success Criteria
 1. **Visibility:** Generate a machine-readable SBOM for each defined build or release and record its scope and completeness limitations.
