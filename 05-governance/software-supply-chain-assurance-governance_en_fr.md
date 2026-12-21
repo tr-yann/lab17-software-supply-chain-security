@@ -24,7 +24,7 @@ Exceptions require a named product owner, rationale, affected releases, compensa
 
 For cryptographic libraries, signing services, certificate authorities, HSMs, firmware and managed services, request a dated migration roadmap and technical evidence rather than a yes/no readiness statement. Record supported post-quantum standards and hybrid modes, protocol and product versions, certificate/signature dependencies, firmware and hardware limitations, crypto-agility, upgrade and rollback paths, validation status, end-of-support dates and subcontractor dependencies. Require suppliers to disclose systems that cannot be upgraded and their mitigation or replacement plan. Reassess this evidence continuously as products and standards change.
 
-## Indicateurs
+## Metrics
 Critical components with maintained ownership; release coverage by SBOM; unresolved exploitable vulnerabilities; remediation age; exceptions nearing expiry; build provenance coverage; supplier response time.
 
 ## Assurance questions
@@ -54,6 +54,9 @@ Identifier versions et produits concernés ; valider accessibilité et exploitab
 
 ## Contrôles des dérogations
 Toute dérogation exige un propriétaire produit nommé, une justification, les versions concernées, des mesures compensatoires, une échéance, un plan de surveillance, une approbation et une analyse de l'impact client/réglementaire si nécessaire. Une suppression d'alerte dans un scanner ne vaut pas acceptation du risque.
+
+## Indicateurs
+Composants critiques avec propriétaire identifié ; couverture des livraisons par SBOM ; vulnérabilités exploitables non résolues ; ancienneté des corrections ; dérogations proches de l’échéance ; couverture de la provenance des builds ; délai de réponse des fournisseurs.
 
 ## Indicateurs
 Composants critiques avec propriétaire identifié ; couverture des livraisons par SBOM ; vulnérabilités exploitables non résolues ; ancienneté des corrections ; dérogations proches de l'échéance ; couverture de la provenance des builds ; délai de réponse des fournisseurs.
