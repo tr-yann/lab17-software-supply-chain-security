@@ -68,6 +68,20 @@ jobs:
           echo "Supply-chain demo image failed its health check."
           docker logs cloudshop-smoke
           exit 1
+      - name: Generate CycloneDX SBOM for the built image
+        uses: anchore/sbom-action@v0
+        with:
+          image: cloudshop-app:ci
+          format: cyclonedx-json
+          output-file: ./sbom.cyclonedx.json
+          upload-artifact: true
+      - name: Scan the image SBOM with Grype
+        uses: anchore/scan-action@v6
+        with:
+          sbom: ./sbom.cyclonedx.json
+          fail-build: true
+          severity-cutoff: high
+          output-format: table
       - name: Run automated tests
         run: |
           if find . -type f -path "*/test*.py" -not -path "*/.venv/*" | grep -q .; then
