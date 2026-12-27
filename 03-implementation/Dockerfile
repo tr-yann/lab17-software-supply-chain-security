@@ -5,6 +5,9 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 WORKDIR /app
 
 RUN apk upgrade --no-cache \
+    # The demo uses only the Python standard-library HTTP server; SQLite is not needed. \
+    && apk del --no-network --force-broken-world sqlite-libs \
+    && rm -f /usr/local/lib/python3.12/lib-dynload/_sqlite3*.so \
     && addgroup -S -g 10001 app \
     && adduser -S -u 10001 -G app -H app
 
