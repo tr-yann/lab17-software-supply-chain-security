@@ -23,7 +23,7 @@ def validate_sbom_document(document: Any) -> list[str]:
         return ["SBOM root must be a JSON object."]
     if document.get("bomFormat") != "CycloneDX":
         errors.append("bomFormat must be CycloneDX.")
-    if document.get("specVersion") not in {"1.4", "1.5", "1.6"}:
+    if not isinstance(document.get("specVersion"), str) or document.get("specVersion") not in {"1.4", "1.5", "1.6"}:
         errors.append("specVersion must be one of 1.4, 1.5 or 1.6.")
     version = document.get("version")
     if isinstance(version, bool) or not isinstance(version, int) or version < 1:
@@ -65,7 +65,7 @@ def validate_sbom_document(document: Any) -> list[str]:
                 errors.append(f"components[{index}].hashes[{hash_index}] must be an object.")
                 continue
             algorithm, content = item.get("alg"), item.get("content")
-            if algorithm not in DIGEST_LENGTHS:
+            if not isinstance(algorithm, str) or algorithm not in DIGEST_LENGTHS:
                 errors.append(f"components[{index}].hashes[{hash_index}] uses unsupported algorithm.")
                 continue
             if not isinstance(content, str) or not re.fullmatch(r"[A-Fa-f0-9]+", content) or len(content) != DIGEST_LENGTHS[algorithm]:
