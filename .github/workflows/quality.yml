@@ -74,6 +74,23 @@ jobs:
           format: cyclonedx-json
           output-file: ./sbom.cyclonedx.json
           upload-artifact: true
+      - name: Validate CycloneDX SBOM and bind digest to source image
+        run: |
+          python3 03-implementation/verify_sbom.py \
+            --sbom ./sbom.cyclonedx.json \
+            --image-ref cloudshop-app:ci \
+            --image-id "$(docker image inspect --format '{{.Id}}' cloudshop-app:ci)" \
+            --sbom-name sbom.cyclonedx.json \
+            --manifest ./sbom.cyclonedx.json.manifest.json
+
+      - name: Retain unsigned SBOM integrity manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: sbom-integrity-manifest
+          path: sbom.cyclonedx.json.manifest.json
+          if-no-files-found: error
+          retention-days: 30
+
       - name: Scan the image SBOM with Grype
         uses: anchore/scan-action@v6
         with:
