@@ -86,7 +86,7 @@ def _environment(bin_dir: Path, **extra: str) -> dict[str, str]:
 def test_sbom_generation_creates_validated_sbom_and_image_manifest_atomically(tmp_path):
     bin_dir = tmp_path / "bin"
     bin_dir.mkdir()
-    _fake_command(bin_dir, "docker", 'if [ "$3" = "--format" ]; then printf "' + IMAGE_ID + '\\n"; exit 0; fi; exit 1')
+    _fake_command(bin_dir, "docker", 'if [ "$1" = "image" ] && [ "$2" = "inspect" ]; then if [ "$3" = "--format" ]; then printf "%s\\n" "' + IMAGE_ID + '"; fi; exit 0; fi; exit 1')
     valid = json.dumps(VALID_SBOM)
     _fake_command(bin_dir, "syft", "cat <<'JSON'\n" + valid + "\nJSON")
     output = tmp_path / "artifacts" / "sbom.json"
@@ -107,7 +107,7 @@ def test_sbom_generation_creates_validated_sbom_and_image_manifest_atomically(tm
 def test_sbom_generation_does_not_replace_existing_output_when_invalid(tmp_path):
     bin_dir = tmp_path / "bin"
     bin_dir.mkdir()
-    _fake_command(bin_dir, "docker", 'if [ "$2" = "inspect" ] && [ "$1" = "--format" ]; then printf "' + IMAGE_ID + '\\n"; exit 0; fi; exit 1')
+    _fake_command(bin_dir, "docker", 'if [ "$1" = "image" ] && [ "$2" = "inspect" ]; then if [ "$3" = "--format" ]; then printf "%s\\n" "' + IMAGE_ID + '"; fi; exit 0; fi; exit 1')
     _fake_command(bin_dir, "syft", "printf '{\"bomFormat\":\"invalid\"}\\n'")
     output = tmp_path / "sbom.json"
     output.write_text("previous-valid-artifact", encoding="utf-8")
