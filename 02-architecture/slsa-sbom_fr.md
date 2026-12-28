@@ -27,3 +27,12 @@ Vérifier l'empreinte de l'image, l'identité du signataire, la provenance, l'em
 ## Limites de l'implémentation actuelle du lab
 
 L'implémentation reproductible de ce dépôt construit une image locale de démonstration, génère un SBOM avec Syft et l'analyse avec Grype au moyen des scripts shell documentés. L'architecture ci-dessus décrit un workflow cible plus large. Ce dépôt ne génère ni ne vérifie actuellement de provenance SLSA, ne signe pas les images ou attestations avec Cosign, ne publie pas d'artefacts dans un registre et n'impose pas ces contrôles dans un pipeline CI/CD de livraison hébergé. Ne revendiquer aucun niveau SLSA atteint ni assurance de livraison en production sans implémentation et preuves distinctes.
+
+
+## Assurance structurelle CycloneDX et liaison à l'image
+
+Le pipeline CI valide le document CycloneDX généré avant l'analyse des vulnérabilités. La validation vérifie la version de spécification prise en charge, l'identité des composants, la syntaxe des Package URLs, les algorithmes de hachage et longueurs de condensat pris en charge, les doublons de bom-ref et la résolution des références de dépendance.
+
+Un manifeste distinct lie l'empreinte SHA-256 du SBOM à l'identifiant de l'image Docker locale et à sa référence. Le manifeste est conservé comme artefact CI pendant 30 jours. Cela améliore la traçabilité entre l'inventaire des composants analysés et l'image construite.
+
+Le manifeste est explicitement **non signé**. Une empreinte stockée à côté d'un SBOM ne constitue ni une signature numérique, ni un horodatage de confiance, ni une attestation de build SLSA. L'assurance en production exige une identité de signature/attestation sécurisée séparément, une provenance vérifiable et l'application de politiques.
