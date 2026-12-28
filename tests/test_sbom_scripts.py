@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import os
 import subprocess
 from pathlib import Path
@@ -25,8 +26,8 @@ def _environment(bin_dir: Path, **extra: str) -> dict[str, str]:
 def test_sbom_generation_creates_nonempty_file_atomically(tmp_path):
     bin_dir = tmp_path / "bin"
     bin_dir.mkdir()
-    _fake_command(bin_dir, "docker", 'test "$1" = "image" && test "$2" = "inspect"')
-    _fake_command(bin_dir, "syft", 'printf \'{"bomFormat":"CycloneDX"}\\n\'')
+    _fake_command(bin_dir, "docker", 'if [ "$1" = "image" ] && [ "$2" = "inspect" ]; then if [ "$3" = "--format" ]; then printf "%s\\n" "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"; fi; exit 0; fi; exit 1')
+    _fake_command(bin_dir, "syft", 'printf \'{"bomFormat":"CycloneDX","specVersion":"1.6","version":1,"components":[{"type":"application","name":"fixture"}]}\\n\'')
     output = tmp_path / "artifacts" / "sbom.json"
 
     result = subprocess.run(
@@ -42,7 +43,11 @@ def test_sbom_generation_creates_nonempty_file_atomically(tmp_path):
     )
 
     assert result.returncode == 0, result.stderr
-    assert output.read_text(encoding="utf-8").strip() == '{"bomFormat":"CycloneDX"}'
+    document = json.loads(output.read_text(encoding="utf-8"))
+    assert document["bomFormat"] == "CycloneDX"
+    manifest = Path(str(output) + ".manifest.json")
+    assert manifest.is_file()
+    assert json.loads(manifest.read_text(encoding="utf-8"))["image_id"].startswith("sha256:")
     assert not list(output.parent.glob("*.tmp.*"))
 
 
