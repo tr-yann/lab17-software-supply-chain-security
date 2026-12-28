@@ -1,4 +1,4 @@
-﻿# Lab 17: Software Supply Chain Security (SLSA & SBOM)
+# Lab 17: Software Supply Chain Security (SLSA & SBOM)
 
 [English](#english-version) | [Français](#french-version)
 
@@ -96,12 +96,12 @@ Installer Anchore Syft et Grype avant l'exécution des scripts. Grype constitue 
 
 ## Advanced threat and resilience assurance / Assurance des menaces et de la résilience
 
-- [Advanced threat and resilience assurance (EN/FR)](docs/ADVANCED_THREAT_AND_RESILIENCE_ASSURANCE_EN_FR.md)
+- [Advanced threat and resilience assurance (EN/FR)](docs/ADVANCED_THREAT_AND_RESILIENCE_ASSURANCE.en-fr.md)
 
 
 ## Governance and assurance work product / Livrable de gouvernance et d'assurance
 
-- [software supply chain assurance governance (EN/FR)](05-governance/software-supply-chain-assurance-governance_en_fr.md)
+- [software supply chain assurance governance (EN/FR)](05-governance/software-supply-chain-assurance-governance.en-fr.md)
 
 
 ## Scenario status / Statut du scénario

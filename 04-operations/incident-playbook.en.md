@@ -1,4 +1,4 @@
-﻿[Lire en Français](incident-playbook_fr.md) | English Version
+[Lire en Français](incident-playbook.fr.md) | English Version
 
 # Software Supply Chain Incident Response Playbook
 

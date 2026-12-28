@@ -1,4 +1,4 @@
-﻿[Read in English](incident-playbook_en.md) | Version Française
+[Read in English](incident-playbook.en.md) | Version Française
 
 # Playbook de réponse aux incidents de la chaîne d'approvisionnement logicielle
 

@@ -1,4 +1,4 @@
-[Read in English](supply-chain-policy_en.md) | Version Française
+[Read in English](supply-chain-policy.en.md) | Version Française
 
 # Politique de sécurité de la chaîne d'approvisionnement logicielle
 

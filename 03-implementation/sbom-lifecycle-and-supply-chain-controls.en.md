@@ -1,4 +1,4 @@
-﻿[Lire en Français](sbom-lifecycle-and-supply-chain-controls_fr.md) | English Version
+[Lire en Français](sbom-lifecycle-and-supply-chain-controls.fr.md) | English Version
 
 # SBOM Lifecycle and Software Supply Chain Controls
 

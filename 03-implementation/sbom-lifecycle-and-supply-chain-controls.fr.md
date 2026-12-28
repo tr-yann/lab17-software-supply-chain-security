@@ -1,4 +1,4 @@
-﻿[Read in English](sbom-lifecycle-and-supply-chain-controls_en.md) | Version Française
+[Read in English](sbom-lifecycle-and-supply-chain-controls.en.md) | Version Française
 
 # Cycle de vie des SBOM et contrôles de la chaîne d'approvisionnement logicielle
 
