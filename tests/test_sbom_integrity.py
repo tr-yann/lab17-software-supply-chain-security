@@ -86,7 +86,7 @@ def _environment(bin_dir: Path, **extra: str) -> dict[str, str]:
 def test_sbom_generation_creates_validated_sbom_and_image_manifest_atomically(tmp_path):
     bin_dir = tmp_path / "bin"
     bin_dir.mkdir()
-    _fake_command(bin_dir, "docker", 'if [ "$2" = "inspect" ] && [ "$1" = "--format" ]; then printf "' + IMAGE_ID + '\\n"; exit 0; fi; exit 1')
+    _fake_command(bin_dir, "docker", 'if [ "$3" = "--format" ]; then printf "' + IMAGE_ID + '\\n"; exit 0; fi; exit 1')
     valid = json.dumps(VALID_SBOM)
     _fake_command(bin_dir, "syft", "cat <<'JSON'\n" + valid + "\nJSON")
     output = tmp_path / "artifacts" / "sbom.json"
