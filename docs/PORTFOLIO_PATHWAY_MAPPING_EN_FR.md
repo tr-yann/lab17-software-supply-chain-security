@@ -1,4 +1,4 @@
-# lab17-software-supply-chain-security — Dual-door pathway application / Application aux parcours des deux portes
+# lab17-software-supply-chain-security - Dual-door pathway application / Application aux parcours des deux portes
 
 **Identity / Identité:** A primary; B supporting.
 
