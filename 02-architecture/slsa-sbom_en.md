@@ -27,3 +27,12 @@ Verify the image digest, signature identity, provenance, SBOM subject digest and
 ## Current lab implementation boundary
 
 The reproducible implementation in this repository builds a local demonstration image, generates an SBOM with Syft and scans it with Grype using the documented shell scripts. The architecture above describes a broader target workflow. This repository does not currently generate or verify SLSA provenance, sign images or attestations with Cosign, publish artefacts to a registry, or enforce these controls in a hosted CI/CD release pipeline. Do not claim an achieved SLSA level or production release assurance without separate implementation and evidence.
+
+
+## CycloneDX structural and image-binding assurance
+
+The CI pipeline validates the generated CycloneDX document before vulnerability scanning. Validation checks the supported CycloneDX specification version, component identity, package URL syntax, supported hash algorithms and digest lengths, duplicate bom-ref values, and dependency references.
+
+A separate manifest binds the SBOM SHA-256 digest to the local Docker image ID and image reference. The manifest is retained as a CI artifact for 30 days. This improves traceability between the scanned component inventory and the built image.
+
+The manifest is explicitly **unsigned**. A digest stored beside an SBOM is not a digital signature, trusted timestamp or SLSA build attestation. Production assurance requires a separately secured signing/attestation identity, verifiable provenance and policy enforcement.
